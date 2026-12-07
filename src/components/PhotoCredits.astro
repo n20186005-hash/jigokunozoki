@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { withSiteName } from '../data/site';
+import type { Locale } from '../i18n';
+
+const credits = [
+  {
+    title: '地獄のぞき（2024年撮影）',
+    file: 'Jigoku-nozoki-Mount Nokogiri-11-24.jpg',
+    author: 'ערן',
+    license: 'CC BY-SA 4.0',
+    fileUrl: 'https://commons.wikimedia.org/wiki/File:Jigoku-nozoki-Mount_Nokogiri-11-24.jpg',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  },
+  {
+    title: '百尺観音',
+    file: 'Hyaku-shaku Kannon.jpg',
+    author: 'Dandy1022',
+    license: 'CC BY-SA 4.0',
+    fileUrl: 'https://commons.wikimedia.org/wiki/File:Hyaku-shaku_Kannon.jpg',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  },
+  {
+    title: '日本寺大仏',
+    file: 'Nihonji daibutsu.jpg',
+    author: 'Emily Zarndt',
+    license: 'CC BY-SA 3.0',
+    fileUrl: 'https://commons.wikimedia.org/wiki/File:Nihonji_daibutsu.jpg',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+  },
+  {
+    title: '鋸山ロープウェー',
+    file: 'View of Nokogiriyama Ropeway, crossing.jpg',
+    author: '掬茶',
+    license: 'CC BY-SA 3.0',
+    fileUrl: 'https://commons.wikimedia.org/wiki/File:View_of_Nokogiriyama_Ropeway,_crossing.jpg',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+  },
+  {
+    title: '鋸山山頂から望む金谷と富士山',
+    file: 'Futtsu city as seen from summit of Nokogiriyama.jpg',
+    author: 'Ineshima',
+    license: 'CC BY-SA 4.0',
+    fileUrl: 'https://commons.wikimedia.org/wiki/File:Futtsu_city_as_seen_from_summit_of_Nokogiriyama.jpg',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  },
+  {
+    title: '鋸山の採石場跡',
+    file: 'Ruins of Nokogiriyama Quarry.jpg',
+    author: 'Dandy1022',
+    license: 'CC BY-SA 4.0',
+    fileUrl: 'https://commons.wikimedia.org/wiki/File:Ruins_of_Nokogiriyama_Quarry.jpg',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  },
+];
+
+const { locale } = Astro.props as { locale: Locale };
+const words = {
+  ja: { title: '写真クレジット', intro: 'Wikimedia Commonsで公開されているCreative Commonsライセンス作品を使用しています。表示速度に合わせて縮小し、一部は掲載枠に合わせてトリミングしています。', file: '原題', author: '著作者', usage: '利用', original: '原作品', cover: 'メインビジュアル、コース・撮影案内、OG画像。縮小・トリミング。', sights: '見どころ紹介。縮小・トリミング。', access: 'アクセス案内。縮小・トリミング。', overview: '地獄のぞき紹介。縮小・トリミング。', names: credits.map(credit => credit.title) },
+  en: { title: 'Photo credits', intro: 'These Creative Commons images come from Wikimedia Commons. They were resized for the web and some were cropped to fit their display frames.', file: 'Original title', author: 'Photographer', usage: 'Use', original: 'Original image', cover: 'Hero, itinerary and photography guide, social preview. Resized and cropped.', sights: 'Attraction highlights. Resized and cropped.', access: 'Transport guide. Resized and cropped.', overview: 'Jigoku Nozoki overview. Resized and cropped.', names: ['Jigoku Nozoki (2024)', 'Hyaku-shaku Kannon', 'Nihon-ji Great Buddha', 'Mount Nokogiri Ropeway', 'Kanaya and Mount Fuji from Mount Nokogiri', 'Mount Nokogiri quarry remains'] },
+  zh: { title: '照片來源與授權', intro: '這些照片取自 Wikimedia Commons，採 Creative Commons 授權。照片已縮小供網頁顯示，部分依版面裁切。', file: '原始檔名', author: '攝影者', usage: '使用位置', original: '原始照片', cover: '主圖、遊覽與拍攝指南、社群預覽圖。已縮小及裁切。', sights: '景點特色介紹。已縮小及裁切。', access: '交通指南。已縮小及裁切。', overview: '地獄窺視介紹。已縮小及裁切。', names: ['地獄窺視（2024 年拍攝）', '百尺觀音', '日本寺大佛', '鋸山纜車', '從鋸山山頂眺望金谷與富士山', '鋸山採石場遺跡'] },
+}[locale];
+const uses = [words.cover, words.sights, words.sights, words.access, words.overview, words.sights];
+---
+
+<BaseLayout
+  title={withSiteName(words.title, locale)}
+  description={words.intro}
+  locale={locale}
+  path="photo-credits"
+>
+  <Header locale={locale} path="photo-credits" />
+  <main id="main" class="min-h-screen bg-washi pb-24 pt-36">
+    <div class="container-shell max-w-4xl">
+      <h1 class="display-title text-4xl md:text-6xl">{words.title}</h1>
+      <p class="mt-6 max-w-2xl text-sm leading-8 text-ink/62 md:text-base">
+        {words.intro}
+      </p>
+
+      <div class="mt-12 divide-y divide-ink/12 border-y border-ink/12">
+        {credits.map((credit, index) => (
+          <article class="grid gap-4 py-7 md:grid-cols-[48px_1fr_auto] md:items-start md:gap-6">
+            <span class="font-serif text-2xl text-vermilion">{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <h2 class="font-serif text-xl font-medium">{words.names[index]}</h2>
+              <dl class="mt-3 grid gap-1 text-sm leading-7 text-ink/60">
+                <div><dt class="inline font-semibold text-ink/75">{words.file} · </dt><dd class="inline">{credit.file}</dd></div>
+                <div><dt class="inline font-semibold text-ink/75">{words.author} · </dt><dd class="inline">{credit.author}</dd></div>
+                <div><dt class="inline font-semibold text-ink/75">{words.usage} · </dt><dd class="inline">{uses[index]}</dd></div>
+              </dl>
+            </div>
+            <div class="flex flex-wrap gap-2 md:justify-end">
+              <a href={credit.fileUrl} target="_blank" rel="noreferrer" class="rounded-full border border-ink/15 px-4 py-2 text-xs hover:bg-forest hover:text-white">{words.original} ↗</a>
+              <a href={credit.licenseUrl} target="_blank" rel="noreferrer" class="rounded-full border border-ink/15 px-4 py-2 text-xs hover:bg-forest hover:text-white">{credit.license} ↗</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </main>
+  <Footer locale={locale} />
+</BaseLayout>

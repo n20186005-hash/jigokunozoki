@@ -74,19 +74,19 @@ const otherSlugs = topicSlugs.filter((item) => item !== slug);
     </div>
   </article>
 
-  <FAQ eyebrow="FAQ" title={t.nav.faq} items={topic.faq} />
+  <FAQ eyebrow={t.nav.faq} title={t.nav.faq} items={topic.faq} />
 
   <section class="container-shell max-w-3xl pb-4">
     <h2 class="display-title text-2xl md:text-3xl">{topic.relatedTitle}</h2>
     <div class="mt-6 grid gap-4 sm:grid-cols-2">
       <a href={home} class="group border border-ink/12 bg-white/60 p-5 transition hover:-translate-y-1 hover:shadow-soft">
-        <span class="text-[10px] tracking-[.16em] text-vermilion">GUIDE 00</span>
+        <span class="text-[10px] tracking-[.16em] text-vermilion">{ { ja: '案内 00', en: 'Guide 00', zh: '指南 00' }[locale] }</span>
         <h3 class="mt-2 font-serif text-xl font-medium">{t.footer.home}</h3>
       </a>
       {
         otherSlugs.map((otherSlug) => (
           <a href={pagePath(locale, otherSlug)} class="group border border-ink/12 bg-white/60 p-5 transition hover:-translate-y-1 hover:shadow-soft">
-            <span class="text-[10px] tracking-[.16em] text-vermilion">GUIDE 01</span>
+            <span class="text-[10px] tracking-[.16em] text-vermilion">{ { ja: '案内 01', en: 'Guide 01', zh: '指南 01' }[locale] }</span>
             <h3 class="mt-2 font-serif text-xl font-medium">{getTopic(otherSlug, locale).heading}</h3>
           </a>
         ))

@@ -140,7 +140,7 @@ const ja: GuideContent = {
     ],
   },
   about: {
-    eyebrow: 'About the cliff',
+    eyebrow: '断崖について',
     title: '足もとに広がる、静かな地獄。',
     lead: '地獄のぞきは、鋸山の石切り場跡から張り出した岩盤の上に設けられた展望台です。',
     imageAlt: '鋸山山頂から見渡す金谷の町、東京湾、遠くの富士山',
@@ -157,7 +157,7 @@ const ja: GuideContent = {
     ],
   },
   highlights: {
-    eyebrow: 'Three landscapes',
+    eyebrow: '三つの景観',
     title: '岩と祈りをめぐる。',
     text: '地獄のぞきだけで帰るのは、少し惜しい。山頂から大仏広場へ、鋸山ならではの三つの景観を訪ねてください。',
     items: [
@@ -194,7 +194,7 @@ const ja: GuideContent = {
     ],
   },
   plan: {
-    eyebrow: 'Plan your visit',
+    eyebrow: '訪問の計画',
     title: 'あなたに合う、山頂への道。',
     text: '鋸山は、ロープウェー・車・徒歩で登れます。時間、体力、見たい場所によって、最適な入口が変わります。',
     noteLines: ['地獄のぞきは日本寺の境内です。', 'ロープウェー料金とは別に拝観料が必要です。'],
@@ -254,7 +254,7 @@ const ja: GuideContent = {
       alt: '東京湾と金谷の町を背に山を上る鋸山ロープウェー',
     },
     fare: {
-      eyebrow: 'ROPEWAY FARE',
+      eyebrow: 'ロープウェー運賃',
       title: 'ロープウェー運賃',
       rows: [
         { label: '大人・片道', value: '650円' },
@@ -267,7 +267,7 @@ const ja: GuideContent = {
     },
   },
   cost: {
-    eyebrow: 'Simple estimate',
+    eyebrow: '所要時間の目安',
     title: 'いくらかかる？',
     text: '日本寺の拝観料と、ロープウェーの基本運賃をすぐに試算できます。交通費・駐車料金は含みません。',
     adultLabel: '大人',
@@ -282,7 +282,7 @@ const ja: GuideContent = {
     suffix: '円',
   },
   course: {
-    eyebrow: 'Suggested course',
+    eyebrow: 'おすすめコース',
     title: '初めてなら、90分の山頂散歩。',
     text: 'ロープウェーで往復し、百尺観音と地獄のぞきに絞る軽量コース。大仏まで下らないため、登り返しを抑えられます。',
     durationLabel: '所要時間 約60〜90分',
@@ -297,7 +297,7 @@ const ja: GuideContent = {
       { minute: '65', title: '山頂展望台・帰路', description: '海側の景色も眺め、余裕を持ってロープウェー駅へ戻ります。' },
     ],
     photo: {
-      eyebrow: 'Photo tips',
+      eyebrow: '撮影のコツ',
       title: '断崖らしさを、一枚に。',
       alt: '横から見た地獄のぞきの岩場と展望柵',
       items: [
@@ -308,18 +308,18 @@ const ja: GuideContent = {
     },
   },
   info: {
-    eyebrow: 'Visitor information',
+    eyebrow: '見学案内',
     title: '拝観前に、確認すること。',
     text: '山の天候、ロープウェーの運行、日本寺の最終入場は別々に確認するのが安心です。',
     cards: [
       {
-        label: 'OPENING HOURS',
+        label: '拝観時間',
         title: '日本寺 拝観時間',
         main: '9:00–16:00',
         sub: '最終入場 15:00',
       },
       {
-        label: 'ADMISSION',
+        label: '拝観料',
         title: '日本寺 拝観料',
         rows: [
           { label: '大人', value: '700円' },
@@ -327,23 +327,23 @@ const ja: GuideContent = {
         ],
       },
       {
-        label: 'FOOTWEAR',
+        label: '靴の選び方',
         title: '歩きやすい靴で',
         text: '境内は階段が多く、一部に歩きづらい場所があります。雨の後は特に滑りにくい靴がおすすめです。',
       },
       {
-        label: 'FACILITIES',
+        label: '設備',
         title: '山内の設備',
         text: '日本寺境内の公衆トイレは大仏広場下の1か所。山頂駅や山麓駅の設備も先に利用すると安心です。',
       },
     ],
     official: [
-      { label: 'OFFICIAL 01', title: '日本寺 拝観案内', url: 'https://www.nihonji.jp/%E6%8B%9D%E8%A6%B3%E6%99%82%E9%96%93-%E6%96%99%E9%87%91/' },
-      { label: 'OFFICIAL 02', title: 'ロープウェー運行', url: 'https://www.mt-nokogiri.co.jp/pc/p040000.php' },
-      { label: 'MAP', title: '地獄のぞきを開く', url: 'MAP' },
+      { label: '公式 01', title: '日本寺 拝観案内', url: 'https://www.nihonji.jp/%E6%8B%9D%E8%A6%B3%E6%99%82%E9%96%93-%E6%96%99%E9%87%91/' },
+      { label: '公式 02', title: 'ロープウェー運行', url: 'https://www.mt-nokogiri.co.jp/pc/p040000.php' },
+      { label: '地図', title: '地獄のぞきを開く', url: 'MAP' },
     ],
     location: {
-      eyebrow: 'Location',
+      eyebrow: '所在地',
       title: '地獄のぞき 所在地',
       note: '山中の展望台です。車で直接到着する地点ではないため、ロープウェー・各管理所から徒歩で向かいます。',
       linkText: 'Google マップで開く',
@@ -351,7 +351,7 @@ const ja: GuideContent = {
     ratingNote: 'Google マップの掲載情報を参照（2026年9月時点・参考値）。評価は変動します。',
   },
   faq: {
-    eyebrow: 'Before you go',
+    eyebrow: '出発前に',
     title: 'よくある質問',
     text: '山の中にある景勝地だからこそ、服装・時間・入口選びが大切です。',
     items: [
@@ -723,7 +723,7 @@ const zh: GuideContent = {
     ],
   },
   about: {
-    eyebrow: 'About the cliff',
+    eyebrow: '關於斷崖',
     title: '在腳下展開的，寂靜地獄。',
     lead: '地獄窺視是設於鋸山採石場遺址向外突出岩盤之上的觀景台。',
     imageAlt: '自鋸山山頂眺望金谷町、東京灣與遠方富士山',
@@ -740,7 +740,7 @@ const zh: GuideContent = {
     ],
   },
   highlights: {
-    eyebrow: 'Three landscapes',
+    eyebrow: '三處景觀',
     title: '巡遊岩石與信仰。',
     text: '只看地獄窺視就離開，未免可惜。從山頂走向大佛廣場，造訪鋸山獨有的三種景觀吧。',
     items: [
@@ -774,7 +774,7 @@ const zh: GuideContent = {
     ],
   },
   plan: {
-    eyebrow: 'Plan your visit',
+    eyebrow: '行程規劃',
     title: '選擇適合你的登山路線。',
     text: '鋸山可搭纜車、開車或步行攀登。依時間、體力與想看的景點，最適合的入口也不同。',
     noteLines: ['地獄窺視位於日本寺境內。', '纜車費用之外，另需支付參拜費。'],
@@ -831,7 +831,7 @@ const zh: GuideContent = {
       alt: '以東京灣與金谷町為背景向上行駛的鋸山纜車',
     },
     fare: {
-      eyebrow: 'ROPEWAY FARE',
+      eyebrow: '纜車票價',
       title: '纜車票價',
       rows: [
         { label: '大人・單程', value: '650日圓' },
@@ -844,7 +844,7 @@ const zh: GuideContent = {
     },
   },
   cost: {
-    eyebrow: 'Simple estimate',
+    eyebrow: '所需時間估算',
     title: '需要多少錢？',
     text: '可立即試算日本寺參拜費與纜車基本票價。不含交通費與停車費。',
     adultLabel: '大人',
@@ -859,7 +859,7 @@ const zh: GuideContent = {
     suffix: ' 日圓',
   },
   course: {
-    eyebrow: 'Suggested course',
+    eyebrow: '建議遊覽路線',
     title: '初次造訪，90分鐘山頂散步。',
     text: '纜車來回，聚焦百尺觀音與地獄窺視的輕量路線。不下到大佛，可減少回程上坡。',
     durationLabel: '所需時間 約60〜90分',
@@ -874,7 +874,7 @@ const zh: GuideContent = {
       { minute: '65', title: '山頂觀景台・回程', description: '也欣賞海側景色，保留餘裕回到纜車站。' },
     ],
     photo: {
-      eyebrow: 'Photo tips',
+      eyebrow: '拍攝建議',
       title: '把斷崖收進一張照片。',
       alt: '從側面看地獄窺視的岩場與觀景護欄',
       items: [
@@ -885,18 +885,18 @@ const zh: GuideContent = {
     },
   },
   info: {
-    eyebrow: 'Visitor information',
+    eyebrow: '遊覽資訊',
     title: '參拜前先確認的事。',
     text: '山區天候、纜車運行與日本寺最後入場時間，建議分別確認。',
     cards: [
       {
-        label: 'OPENING HOURS',
+        label: '開放時間',
         title: '日本寺 參拜時間',
         main: '9:00–16:00',
         sub: '最後入場 15:00',
       },
       {
-        label: 'ADMISSION',
+        label: '門票',
         title: '日本寺 參拜費',
         rows: [
           { label: '大人', value: '700日圓' },
@@ -904,23 +904,23 @@ const zh: GuideContent = {
         ],
       },
       {
-        label: 'FOOTWEAR',
+        label: '鞋款建議',
         title: '請穿好走的鞋',
         text: '境內階梯多，部分路段不易行走。雨後特別建議穿著防滑鞋。',
       },
       {
-        label: 'FACILITIES',
+        label: '設施',
         title: '山內設施',
         text: '日本寺境內的公廁位於大佛廣場下方一處。建議先利用山頂站或山麓站的設施。',
       },
     ],
     official: [
-      { label: 'OFFICIAL 01', title: '日本寺 參拜資訊', url: 'https://www.nihonji.jp/%E6%8B%9D%E8%A6%B3%E6%99%82%E9%96%93-%E6%96%99%E9%87%91/' },
-      { label: 'OFFICIAL 02', title: '纜車運行狀況', url: 'https://www.mt-nokogiri.co.jp/pc/p040000.php' },
-      { label: 'MAP', title: '開啟地獄窺視', url: 'MAP' },
+      { label: '官方 01', title: '日本寺 參拜資訊', url: 'https://www.nihonji.jp/%E6%8B%9D%E8%A6%B3%E6%99%82%E9%96%93-%E6%96%99%E9%87%91/' },
+      { label: '官方 02', title: '纜車運行狀況', url: 'https://www.mt-nokogiri.co.jp/pc/p040000.php' },
+      { label: '地圖', title: '開啟地獄窺視', url: 'MAP' },
     ],
     location: {
-      eyebrow: 'Location',
+      eyebrow: '景點位置',
       title: '地獄窺視 所在地',
       note: '這是山中的觀景台，無法開車直達，請自纜車或各管理所步行前往。',
       linkText: '在 Google 地圖開啟',
@@ -928,7 +928,7 @@ const zh: GuideContent = {
     ratingNote: '參考 Google 地圖資訊（2026年9月・參考值），評分會變動。',
   },
   faq: {
-    eyebrow: 'Before you go',
+    eyebrow: '出發前須知',
     title: '常見問題',
     text: '正因是位於山中的景勝地，服裝、時間與入口的選擇格外重要。',
     items: [

@@ -27,7 +27,7 @@ export interface TopicContent {
 const access: Record<Locale, TopicContent> = {
   ja: {
     slug: 'access',
-    eyebrow: 'Access',
+    eyebrow: 'アクセス',
     title: '地獄のぞきへの行き方｜浜金谷駅・鋸山ロープウェー・車・登山道',
     description:
       '千葉県・鋸山の地獄のぞきへの行き方を解説。JR浜金谷駅から鋸山ロープウェー山麓駅へ徒歩約8分、山頂駅から日本寺西口を経て地獄のぞきへ。車（鋸山登山自動車道・有料）、登山道、高速バスでのアクセスと所要時間の目安、最終入場15:00の注意点もまとめました。',
@@ -213,7 +213,7 @@ const access: Record<Locale, TopicContent> = {
   },
   zh: {
     slug: 'access',
-    eyebrow: 'Access',
+    eyebrow: '交通方式',
     title: '地獄窺視交通方式｜濱金谷站・鋸山纜車・開車與登山路線',
     description:
       '前往千葉縣鋸山地獄窺視的交通方式整理：自JR濱金谷站步行約8分鐘至鋸山纜車山麓站，搭纜車約4分鐘至山頂站，再經日本寺西口步行約20分鐘抵達。另收錄收費登山自動車道、登山路線、高速巴士與東京灣渡輪方向，以及所需時間與15:00最後入場的注意事項。',
@@ -309,7 +309,7 @@ const access: Record<Locale, TopicContent> = {
 const guide: Record<Locale, TopicContent> = {
   ja: {
     slug: 'guide',
-    eyebrow: 'Visitor guide',
+    eyebrow: '拝観ガイド',
     title: '地獄のぞきの拝観ガイド｜拝観料・拝観時間・持ち物・注意点',
     description:
       '地獄のぞき（鋸山 日本寺）の拝観ガイド。拝観時間9:00–16:00（最終入場15:00）、拝観料大人700円・小人400円、ロープウェー運賃、所要時間、持ち物と服装、雨天時の注意、撮影マナーまで解説します。',
@@ -489,7 +489,7 @@ const guide: Record<Locale, TopicContent> = {
   },
   zh: {
     slug: 'guide',
-    eyebrow: 'Visitor guide',
+    eyebrow: '參拜指南',
     title: '地獄窺視參拜指南｜參拜費・參拜時間・攜帶物品與注意事項',
     description:
       '地獄窺視（鋸山 日本寺）參拜指南：參拜時間 9:00–16:00（最後入場 15:00）、參拜費大人 700 日圓・小人 400 日圓、鋸山纜車票價、所需時間、服裝與攜帶物品、雨天注意事項與攝影禮儀。',

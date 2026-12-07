@@ -6,9 +6,9 @@ import { coastalRoutePath } from '../content/coastal-route';
 import { nearbySlugs } from '../content/nearby';
 
 /** 三语都有的页面（首页 + 专题页） */
-const localizedPaths = ['', ...topicSlugs, coastalRoutePath, ...nearbySlugs.map(slug => `nearby/${slug}`), 'privacy-policy', 'terms-of-service', 'cookie-settings', 'sources'];
+const localizedPaths = ['', ...topicSlugs, coastalRoutePath, ...nearbySlugs.map(slug => `nearby/${slug}`), 'privacy-policy', 'terms-of-service', 'cookie-settings', 'sources', 'photo-credits'];
 /** 只有日语的页面 */
-const singleLocalePaths = ['privacy', 'photo-credits'];
+const singleLocalePaths = ['privacy'];
 
 export const GET: APIRoute = ({ site }) => {
   const base = (site?.toString() || SITE_URL).replace(/\/$/, '');
