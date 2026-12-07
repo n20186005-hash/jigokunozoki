@@ -137,3 +137,83 @@ export const coastalPhotos: Partial<Record<string, { image: string; source: stri
     caption: { ja: '洲崎神社の拝殿', en: 'Worship hall at Sunosaki Shrine', zh: '洲崎神社拜殿' },
   },
 };
+
+type PracticalInfo = {
+  hours: string;
+  fee: string;
+  access: string;
+  stay: string;
+  faq: [string, string][];
+};
+
+export const coastalPractical: Partial<Record<string, Record<Locale, PracticalInfo>>> = {
+  'taibusa-misaki': {
+    ja: {
+      hours: 'ビジターセンターは9:00–16:30。月曜と12月29日〜1月3日は休館。',
+      fee: 'ビジターセンターは入館無料。公園の駐車場も無料です。',
+      access: 'JR内房線の富浦駅から徒歩約40分、タクシー約5分。土日祝の予約制市営バスは「大房岬レストハウス前」で降りて徒歩約1分。車は富浦ICから約4kmです。',
+      stay: '朝に原岡桟橋も歩くなら富浦駅周辺、翌日に洲崎へ路線バスで向かうなら館山駅周辺に宿を取ると移動を組みやすくなります。',
+      faq: [['ビジターセンターでは何時に地図を見られますか？','9:00から16:30まで。月曜と年末年始の休館日に歩く場合は、公園の公式園内図を先に確認します。'],['富浦駅に戻るバスはどこから乗りますか？','「大房岬レストハウス前」です。帰りも予約制のため、往路とあわせて手配します。']],
+    },
+    en: {
+      hours: 'Visitor centre 09:00–16:30. Closed Mondays and 29 December to 3 January.',
+      fee: 'Visitor centre entry and park parking are free.',
+      access: 'From Tomiura Station on the JR Uchibo Line, walk about 40 minutes or take a five-minute taxi. The reservation-only weekend and holiday bus stops at Taibusa Misaki Rest House-mae, about a minute from the park. The park is about 4 km from Tomiura IC.',
+      stay: 'Stay near Tomiura Station if you want an early visit to Haraoka Pier. Choose Tateyama Station if the next morning starts with a bus to Sunosaki.',
+      faq: [['When can I get a map at the visitor centre?','Between 09:00 and 16:30. On Mondays and over the New Year closure, check the official park map before setting out.'],['Where does the bus back to Tomiura Station leave from?','Use Taibusa Misaki Rest House-mae. Reserve the return ride when arranging the outbound bus.']],
+    },
+    zh: {
+      hours: '遊客中心 09:00–16:30，星期一及 12 月 29 日至 1 月 3 日休館。',
+      fee: '遊客中心免費入內，公園停車場免費。',
+      access: '從 JR 內房線富浦站步行約四十分鐘，計程車約五分鐘。週末與假日的預約制市營公車在「大房岬レストハウス前」下車，步行約一分鐘。富浦交流道距公園約四公里。',
+      stay: '隔天一早想拍原岡棧橋，可住富浦站周邊。若下一站是搭巴士去洲崎，住館山站周邊更便於轉乘。',
+      faq: [['幾點可以到遊客中心看園區圖？','09:00–16:30。星期一或年末年初休館時，出發前先看公園網站的園區圖。'],['回富浦站的公車在哪裡搭？','在「大房岬レストハウス前」上車。公車採預約制，去回程可一併安排。']],
+    },
+  },
+  'nagoji-temple': {
+    ja: {
+      hours: '9:00–16:00。行事の日は寺の案内に従います。',
+      fee: '境内の拝観は無料。山麓の参拝者用駐車場も無料です。',
+      access: 'JR内房線の那古船形駅から徒歩約15分。館山駅からJRバスで「那古」下車、徒歩約5分。富浦ICから車で約10分です。',
+      stay: '鉄道とバスで巡るなら館山駅近くが便利です。富浦に泊まる場合は、館山へ向かう途中で那古船形駅に寄れます。',
+      faq: [['境内の拝観に入場料はかかりますか？','境内の拝観は無料です。'],['バスと鉄道ではどちらが歩く距離が短いですか？','「那古」バス停からは徒歩約5分、那古船形駅からは約15分です。最後は参道を上ります。']],
+    },
+    en: {
+      hours: '09:00–16:00. Follow the temple’s visiting notice on event days.',
+      fee: 'Entry to the grounds and the temple visitor car park at the foot of the hill are free.',
+      access: 'Walk about 15 minutes from Nako-Funakata Station. From Tateyama Station, take a JR bus to Nago and walk about five minutes. It is about a ten-minute drive from Tomiura IC.',
+      stay: 'Stay near Tateyama Station for rail and bus connections. If you stay in Tomiura, stop at Nako-Funakata on the way to Tateyama.',
+      faq: [['Is there an entrance fee for the grounds?','The temple grounds are free to visit.'],['Which is the shorter walk, the bus stop or train station?','The Nago bus stop is about five minutes away on foot, versus about 15 from Nako-Funakata Station. Both routes finish uphill along the temple approach.']],
+    },
+    zh: {
+      hours: '09:00–16:00，活動日依寺方參觀公告。',
+      fee: '境內免費參觀，山腳的參拜者停車場也免費。',
+      access: '從 JR 內房線那古船形站步行約十五分鐘。從館山站搭 JR 巴士至「那古」，步行約五分鐘。自富浦交流道開車約十分鐘。',
+      stay: '火車與巴士接駁可選館山站附近的住宿。若住富浦，前往館山途中可在那古船形站下車參觀。',
+      faq: [['進入寺院境內要買票嗎？','境內免費參觀。'],['搭巴士還是火車，哪個步行較短？','「那古」巴士站牌到寺院約五分鐘，那古船形車站約十五分鐘。最後一段都要沿參道上坡。']],
+    },
+  },
+  'sunosaki-shrine': {
+    ja: {
+      hours: '境内は入場自由。拝殿へ上る石段は足元が見える日中に歩くと安心です。',
+      fee: '境内の参拝は無料です。',
+      access: '館山駅からJRバス洲の崎線で「洲の崎神社前」へ。乗車約30分、バス停から徒歩約5分。灯台へ行く場合は一つ前の「洲の崎灯台前」を使います。',
+      stay: '公共交通で往復するなら館山駅近くに宿を取ると、洲の崎線の行き帰りを組みやすくなります。',
+      faq: [['境内に拝観券は必要ですか？','境内の参拝は無料です。'],['バスで館山駅からどのくらいかかりますか？','洲の崎神社前まで約30分、降りてから神社まで徒歩約5分です。']],
+    },
+    en: {
+      hours: 'The grounds are open for visits. Take the stone stairs in daylight when you can see the treads clearly.',
+      fee: 'Visiting the shrine grounds is free.',
+      access: 'From Tateyama Station, take the JR bus toward Sunosaki to Sunosaki Jinja-mae, about 30 minutes. It is then about five minutes on foot. For the lighthouse, use the preceding stop, Sunosaki Todai-mae.',
+      stay: 'If you travel by bus, stay near Tateyama Station for convenient connections on the Sunosaki line.',
+      faq: [['Do I need a ticket to visit the grounds?','The shrine grounds are free to visit.'],['How long does it take by bus from Tateyama Station?','Allow about 30 minutes to Sunosaki Jinja-mae and another five for the walk.']],
+    },
+    zh: {
+      hours: '境內開放參拜。建議白天走石階，踏面與高低差較容易看清楚。',
+      fee: '神社境內免費參拜。',
+      access: '從館山站搭 JR 巴士洲崎線至「洲の崎神社前」，車程約三十分鐘，下車後步行約五分鐘。往燈塔則提前一站在「洲の崎灯台前」下車。',
+      stay: '搭巴士往返洲崎，可在館山站附近住宿，隔天轉乘洲崎線較方便。',
+      faq: [['參拜要買票嗎？','神社境內免費參拜。'],['從館山站搭巴士要多久？','到「洲の崎神社前」約三十分鐘，再步行約五分鐘。']],
+    },
+  },
+};
