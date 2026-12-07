@@ -13,6 +13,7 @@ export const regionNames = {
 } satisfies Record<Guide['region'], Localized>;
 
 const operators: Partial<Record<Guide['slug'], Localized>> = {
+  'nagoji-temple': { ja: '那古寺', en: 'Nago-ji Temple', zh: '那古寺' },
   'nokogiriyama-museum-of-art': { ja: '公益財団法人 鋸山美術館', en: 'Nokogiriyama Museum of Art Foundation', zh: '公益財團法人鋸山美術館' },
   'mother-farm': { ja: '株式会社マザー牧場', en: 'Mother Farm Co., Ltd.', zh: '母親牧場股份有限公司' },
   'oyama-senmaida': { ja: 'NPO法人 大山千枚田保存会（体験案内）', en: 'Oyama Senmaida Preservation Society (visitor activities)', zh: '大山千枚田保存會（遊客體驗）' },
@@ -20,7 +21,10 @@ const operators: Partial<Record<Guide['slug'], Localized>> = {
   'nojimasaki-lighthouse': { ja: '公益社団法人 燈光会（参観案内）', en: 'Tokokai (lighthouse visits)', zh: '公益社團法人燈光會（燈塔參觀）' },
 };
 
-const visitorDetails: Partial<Record<Guide['slug'], { hours: Localized; fee: Localized }>> = {
+const visitorDetails: Partial<Record<Guide['slug'], { hours: Localized; fee?: Localized }>> = {
+  'nagoji-temple': {
+    hours: { ja: '9:00–16:00。行事による変更あり。', en: '09:00–16:00. Hours may change for temple events.', zh: '09:00–16:00。遇寺院活動可能調整。' },
+  },
   'nokogiriyama-museum-of-art': {
     hours: { ja: '10:00–17:00、入館は16:30まで。火曜休館（祝日の場合は翌日）。展示替え・年末年始休館あり。', en: '10:00–17:00, last entry 16:30. Closed Tuesdays (or the following day after a public holiday), during exhibition changes and around New Year.', zh: '10:00–17:00，最後入館 16:30。星期二休館，遇假日順延一天。更換展覽及年末年初也有休館日。' },
     fee: { ja: '本館は一般800円、中高生500円、小学生以下無料。別館は別料金。', en: 'Main hall ¥800 adults, ¥500 junior/senior high school students, free for primary school age and younger. The annex has separate admission.', zh: '本館一般票 800 日圓，中學生 500 日圓，小學生以下免費。別館另收門票。' },
@@ -106,7 +110,7 @@ export function getBosoDetails(guide: Guide, locale: Locale) {
     visit,
     transport,
     hours: visitor?.hours[locale] ?? words.info,
-    fee: visitor?.fee[locale] ?? words.fee,
+    fee: visitor?.fee?.[locale] ?? words.fee,
     stay: guide.region === 'kamogawa' ? words.eastOvernight : words.overnight,
     caution: '',
   };

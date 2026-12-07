@@ -341,4 +341,40 @@ export const bosoGuides = [
       zh: ["鯛之浦遊覽船", "從小湊出海看鯛魚與海蝕崖", "遊覽船由小湊港出發前往真鯛聚集的內浦灣。從船上還能看見岸邊難以望到的海崖和島嶼。", "從安房小湊站步行到乘船處約二十分鐘。", "先在港口查航班，再上船看海崖與魚群。", "坐在座位上拍攝崖壁，船上遵照船員指示。"],
     },
   },
+  {
+    slug: "taibusa-misaki",
+    region: "minamiboso",
+    address: "富浦町多田良、南房総市",
+    official: "https://taibusa-misaki.jp/access/",
+    photoSource: "https://taibusa-misaki.jp/",
+    copy: {
+      ja: ["大房岬自然公園", "富浦湾に突き出す森と展望台", "富浦湾と館山湾の間に突き出す岬。自然公園の園路は森、展望台、旧要塞の跡を結び、浜辺から見る富浦とは違う角度で湾を眺められます。", "富浦駅から徒歩約40分、タクシー約5分。土日祝の市営バスは公式の予約案内を確認します。", "ビジターセンターで園内図を見てから展望塔へ。海を眺めた後は、要塞跡へ続く園路をたどります。", "展望台から岬の樹林を手前に入れ、湾の広がりを撮ります。"],
+      en: ["Taibusa Cape Nature Park", "Woodland overlooks between two bays", "The cape projects between Tomiura and Tateyama bays. Park paths link woodland, bay overlooks and former military remains, with a different view of the coast from the beach at Haraoka.", "Allow about 40 minutes on foot or five by taxi from Tomiura Station. Check reservation instructions for the municipal bus on weekends and holidays.", "Check the map at the visitor centre, then walk to the observation tower. From there, follow the park path toward the former fortifications.", "At the overlook, include the wooded tip of the cape in the foreground to show the shape of the bay."],
+      zh: ["大房岬自然公園", "兩座海灣之間的森林與展望台", "岬角伸入富浦灣與館山灣之間，園路串起森林、觀景台及舊要塞遺跡。從高處看海灣，和在原岡沙灘望海的角度很不一樣。", "從富浦站步行約四十分鐘，計程車約五分鐘。週末及假日搭市營公車，請先查官方預約方式。", "在遊客中心看園區圖，先走到展望塔，再沿園路前往舊要塞遺跡。", "在展望台用岬角林地當前景，拍出海灣的形狀。"],
+    },
+  },
+  {
+    slug: "nagoji-temple",
+    region: "tateyama",
+    address: "那古1125、館山市",
+    official: "https://www.nagoji.com/access.html",
+    photoSource: "https://www.nagoji.com/",
+    copy: {
+      ja: ["那古寺（那古観音）", "那古山の中腹に建つ観音札所", "坂東三十三観音の結願札所として知られる寺です。山の斜面に観音堂と多宝塔が建ち、港のある船形から足を延ばすと海辺の町に残る信仰の景観に出会えます。", "那古船形駅から徒歩約15分。館山駅からはJRバスで「那古」下車、徒歩約5分。", "麓から参道へ入り、観音堂と多宝塔を順に巡ります。坂道を歩く時間を帰りの列車やバスに見込んでおきます。", "参道の広い所から、多宝塔を背景の木立と一緒に撮ります。"],
+      en: ["Nago-ji Temple (Nago Kannon)", "A pilgrimage temple on the slopes of Mount Nago", "Nago-ji is the final stop of the Bando pilgrimage to 33 Kannon temples. Its Kannon hall and two-storey pagoda sit on the hillside above the coastal district of Nago and Funakata.", "Walk about 15 minutes from Nako-Funakata Station. From Tateyama Station, take a JR bus to Nago and walk about five minutes.", "Start up the approach from the foot of the hill, then visit the Kannon hall and pagoda. Allow time for the slope before your return bus or train.", "From a broad section of the approach, frame the pagoda with the trees behind it."],
+      zh: ["那古寺（那古觀音）", "那古山山腰的觀音巡禮寺院", "那古寺是坂東三十三觀音巡禮的最後一站。觀音堂和多寶塔都建在山坡上，可與山下的那古、船形港鎮排在同一段行程。", "從那古船形站步行約十五分鐘。從館山站出發，可搭 JR 巴士至那古站牌，再步行約五分鐘。", "從山腳走上參道，依序參觀觀音堂和多寶塔。規劃回程車班時，留出走坡道的時間。", "從較寬的參道路段取景，把多寶塔和背後樹林一起拍進去。"],
+    },
+  },
+  {
+    slug: "sunosaki-shrine",
+    region: "tateyama",
+    address: "洲崎1344、館山市",
+    official: "https://maruchiba.jp/spot/detail_12056.html",
+    photoSource: "https://maruchiba.jp/spot/detail_12056.html",
+    copy: {
+      ja: ["洲崎神社", "海上安全の祈りと石段の上の眺め", "東京湾の入口を見渡す洲崎の神社です。船頭が航海安全を祈願したと伝わり、随身門から約150段の石段で拝殿へ上ります。", "館山駅からJRバス洲の崎線で「洲の崎神社前」下車。灯台前は別の停留所です。", "鳥居から随身門をくぐり、石段を上って拝殿へ。帰りは同じ石段を下り、神社前からのバス時刻を確認します。", "階段の通路を空けて門と石段を撮り、上では湾の方向にカメラを向けます。"],
+      en: ["Sunosaki Shrine", "A hillside shrine linked to safe voyages", "Overlooking the entrance to Tokyo Bay, the shrine is associated with prayers for safe voyages. About 150 stone steps lead from the gate upward to the worship hall.", "Take the JR bus from Tateyama Station to Sunosaki Jinja-mae. The lighthouse has its own stop.", "Pass through the torii and gate, then climb to the worship hall. Return by the same steps and check the next bus from the shrine stop.", "Keep the stairs clear while photographing the gate and steps. At the top, turn toward the bay."],
+      zh: ["洲崎神社", "走上石階，認識祈求航海平安的神社", "神社俯瞰東京灣入口，與船夫祈求航行平安的傳統有關。從隨身門往上約一百五十級石階即可抵達拜殿。", "從館山站搭 JR 巴士洲崎線，到「洲の崎神社前」下車。燈塔有另一個站牌。", "從鳥居穿過隨身門，沿石階上到拜殿。原路下山，再查看神社前的回程班次。", "避開石階通道拍門和樓梯，到上方再朝海灣取景。"],
+    },
+  },
 ] as const;

@@ -44,3 +44,9 @@ All photographs were downloaded from Wikimedia Commons and optimized for web del
 - `/images/nearby/tanjo-ji-temple.webp` — [Visit Chiba destination page](https://www.visitchiba.jp/spot/tanjo-ji-temple/) · [source image](https://www.visitchiba.jp/wp-content/uploads/2021/06/07.jpg)
 - `/images/nearby/nanabatake-road.webp` — [Visit Chiba destination page](https://www.visitchiba.jp/spot/nanabatake-road/) · [source image](https://www.visitchiba.jp/wp-content/uploads/2023/03/chiba_feb_2023_1050.jpg)
 - `/images/nearby/tai-no-ura-boat-tour.webp` — [Visit Chiba destination page](https://www.visitchiba.jp/spot/tai-no-ura-boat-tour/) · [source image](https://www.visitchiba.jp/wp-content/uploads/2021/07/tainoura.jpg)
+
+## Tomiura–Tateyama–Sunosaki additions
+
+- `/images/nearby/taibusa-misaki.webp` — [Taibusa Cape Nature Park](https://taibusa-misaki.jp/mod/top/photo1.jpg)
+- `/images/nearby/nagoji-temple.webp` — [Nago-ji Temple](https://www.nagoji.com/assets/accsses-article-Dgg6bh1w.jpg)
+- `/images/nearby/sunosaki-shrine.webp` — [Chiba official tourism portal](https://maruchiba.jp/spot/detail_12056.html)

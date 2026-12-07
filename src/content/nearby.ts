@@ -85,7 +85,7 @@ for (const guide of bosoGuides) {
     official: guide.official,
     location: `千葉県 ${guide.address}`,
     operator: '',
-    photoSource: `https://www.visitchiba.jp/spot/${guide.slug}/`,
+    photoSource: 'photoSource' in guide ? guide.photoSource : `https://www.visitchiba.jp/spot/${guide.slug}/`,
     copy: { ja: getBosoCopy(guide, 'ja'), en: getBosoCopy(guide, 'en'), zh: getBosoCopy(guide, 'zh') },
   });
 }

@@ -8,6 +8,7 @@ import CostCalculator from './CostCalculator.astro';
 import FAQ from './FAQ.astro';
 import InfoCard from './InfoCard.astro';
 import { nearbyPlaces } from '../content/nearby';
+import { coastalRouteCopy, coastalRoutePath } from '../content/coastal-route';
 import { regionNames } from '../content/boso-details';
 
 interface Props {
@@ -297,6 +298,7 @@ const guideHref = pagePath(locale, 'guide');
         ))}
       </div>
     </div>
+      <div class="container-shell mt-8"><a class="inline-block text-sm font-semibold text-vermilion underline underline-offset-4" href={pagePath(locale, coastalRoutePath)}>{coastalRouteCopy[locale].title} ↗</a></div>
       <div class="container-shell mt-8 grid gap-4 sm:grid-cols-2">
         {Object.entries(regionNames).map(([region, labels]) => (
           <details class="border border-ink/10 bg-washi px-5 py-4">

@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { pagePath, type Locale } from '../i18n';
+import { getNearby } from '../content/nearby';
+import { coastalRouteCopy, coastalRoutePath, coastalRouteStops } from '../content/coastal-route';
+
+const { locale } = Astro.props as { locale: Locale };
+const copy = coastalRouteCopy[locale];
+const stops = coastalRouteStops.map((stop) => ({
+  place: getNearby(stop.slug)!,
+  extras: stop.extra.map((slug) => getNearby(slug)!),
+}));
+const busLinks = ['j0420111&pd=0&st=1', 'j0420111&pd=0&st=2', 'j0420113&pd=0&st=1', 'j0420113&pd=0&st=2']
+  .map((query) => `https://www.jrbuskanto.co.jp/bus_etc/cntimep01.cfm?pa=1&pb=1&pc=${query}`);
+---
+<BaseLayout locale={locale} path={coastalRoutePath} title={copy.title} description={copy.intro} image={stops[0].place.image} includeMainAttraction={false}>
+  <Header locale={locale} path={coastalRoutePath} mapUrl={stops[0].place.map} />
+  <main id="main" class="bg-washi pb-24 pt-32">
+    <article class="container-shell max-w-5xl">
+      <h1 class="display-title text-4xl md:text-6xl">{copy.title}</h1>
+      <p class="mt-5 max-w-3xl text-base leading-8 text-ink/70">{copy.intro}</p>
+      <h2 class="mt-12 display-title text-3xl">{copy.route}</h2>
+      <ol class="mt-7 space-y-8">
+        {stops.map(({ place, extras }, index) => (
+          <li class="grid items-start gap-6 border-b border-ink/15 pb-8 sm:grid-cols-[1fr_2fr]">
+            <img src={place.image} alt={place.copy[locale].name} width="600" height="450" loading={index === 0 ? 'eager' : 'lazy'} class="aspect-[4/3] w-full object-cover" />
+            <div>
+              <h3 class="font-serif text-2xl"><a class="underline underline-offset-4" href={pagePath(locale, `nearby/${place.slug}`)}>{index + 1}. {place.copy[locale].name}</a></h3>
+              <p class="mt-3 text-sm leading-8 text-ink/70">{copy.steps[index]}</p>
+              <p class="mt-4 text-sm font-semibold">{copy.extra}</p>
+              <ul class="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm">{extras.map(extra => (
+                <li><a class="text-vermilion underline underline-offset-4" href={pagePath(locale, `nearby/${extra.slug}`)}>{extra.copy[locale].name}</a></li>
+              ))}</ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <section class="mt-10 bg-[#e8e0d2] p-7">
+        <h2 class="font-serif text-2xl">{copy.transportTitle}</h2>
+        <p class="mt-4 text-sm leading-8 text-ink/70">{copy.transport}</p>
+        <p class="mt-4 text-sm leading-8 text-ink/70">{copy.choice}</p>
+        <ul class="mt-5 flex flex-wrap gap-4 text-sm font-semibold">{busLinks.map((href, index) => (
+          <li><a class="underline underline-offset-4" href={href}>{copy.bus[index]} ↗</a></li>
+        ))}</ul>
+      </section>
+    </article>
+  </main>
+  <Footer locale={locale} />
+</BaseLayout>
