@@ -1,11 +1,16 @@
 import type { Locale } from '../i18n';
+import { bosoGuides } from './boso-guides';
+import { getBosoCopy, getBosoDetails } from './boso-details';
 
-export const nearbySlugs = ['nihonji-daibutsu', 'hyakushaku-kannon', 'nokogiriyama-ropeway', 'nokogiriyama-quarry', 'nihonji-rakan', 'kanaya-port'] as const;
+export const originalNearbySlugs = ['nihonji-daibutsu', 'hyakushaku-kannon', 'nokogiriyama-ropeway', 'nokogiriyama-quarry', 'nihonji-rakan', 'kanaya-port'] as const;
+type OriginalNearbySlug = (typeof originalNearbySlugs)[number];
+export const nearbySlugs = [...originalNearbySlugs, ...bosoGuides.map(({ slug }) => slug)];
 export type NearbySlug = (typeof nearbySlugs)[number];
 
 type Copy = { name: string; tagline: string; intro: string; history: string; highlights: string[]; route: string[]; photo: string; faq: { q: string; a: string }[] };
 export type NearbyPlace = {
-  slug: NearbySlug; image: string; map: string; official: string; location: string; operator: string;
+  slug: NearbySlug; region?: (typeof bosoGuides)[number]['region']; image: string; map: string; official: string; location: string; operator: string;
+  photoSource?: string;
   copy: Record<Locale, Copy>;
 };
 
@@ -71,9 +76,23 @@ export const nearbyPlaces: NearbyPlace[] = [
   },
 ];
 
+for (const guide of bosoGuides) {
+  nearbyPlaces.push({
+    slug: guide.slug,
+    region: guide.region,
+    image: `/images/nearby/${guide.slug}.webp`,
+    map: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${guide.copy.ja[0]} 千葉県 ${guide.address}`)}`,
+    official: guide.official,
+    location: `千葉県 ${guide.address}`,
+    operator: '',
+    photoSource: `https://www.visitchiba.jp/spot/${guide.slug}/`,
+    copy: { ja: getBosoCopy(guide, 'ja'), en: getBosoCopy(guide, 'en'), zh: getBosoCopy(guide, 'zh') },
+  });
+}
+
 export function getNearby(slug: string): NearbyPlace | undefined { return nearbyPlaces.find((place) => place.slug === slug); }
 
-export const nearbyDetails: Record<NearbySlug, Record<Locale, { management: string; architecture: string; visit: string; transport: string; hours: string; fee: string; stay: string; caution: string }>> = {
+const originalNearbyDetails: Record<OriginalNearbySlug, Record<Locale, { management: string; architecture: string; visit: string; transport: string; hours: string; fee: string; stay: string; caution: string }>> = {
   'kanaya-port': {
     ja: { management: '金谷港のフェリーターミナルは東京湾フェリー株式会社が運航する久里浜・金谷航路の発着拠点です。港湾地域は鋸山観光や周辺の街歩きと結びついていますが、日本寺やロープウェーとは別の施設です。', architecture: '岸壁と乗船施設の背後に鋸山の急斜面が迫る景観が特徴です。船上からは山の採石による独特の稜線を海側から観察できます。', visit: '船を利用する場合は乗船締切と運航状況を先に確認。徒歩観光では港からロープウェー山麓駅への約12分の移動を目安にできます。', transport: 'JR浜金谷駅から港へ徒歩圏内。車では国道127号線から金谷港フェリー入口方面へ。', hours: '船便ごとの時刻表により運航。荒天時は変更・欠航あり', fee: '旅客・車両料金は種類によって異なるため公式運賃表を参照', stay: '鋸山観光の前後に港を歩く半日行程も組めます。周辺宿泊は金谷・富津地域の交通と船便に合わせて選びましょう。', caution: '乗船受付と係員の案内に従い、立入禁止の岸壁には入らないでください。' },
     en: { management: 'Tokyo Wan Ferry Co., Ltd. operates the passenger and vehicle ferry link between Kanaya and Kurihama. The terminal is separate from the ropeway and Nihon-ji but connects naturally with visits to Mount Nokogiri.', architecture: 'The ferry berth sits against the dramatic mountain backdrop. A crossing gives a sea-level perspective on the quarry-shaped ridge.', visit: 'Check sailing status and boarding deadlines first. Allow about 12 minutes to walk between the ferry terminal and the ropeway base station.', transport: 'Within walking distance of JR Hamakanaya Station; drivers approach from Route 127 via the Kanaya ferry entrance.', hours: 'By published sailing timetable; crossings can change or be cancelled in bad weather', fee: 'Passenger and vehicle fares vary; use the operator’s current fare table', stay: 'Combine the harbour with a half-day mountain visit, or plan a longer stay around ferry and train connections.', caution: 'Follow staff instructions and stay out of restricted harbour areas.' },
@@ -105,3 +124,10 @@ export const nearbyDetails: Record<NearbySlug, Record<Locale, { management: stri
     zh: { management: '鋸山採石遺跡分布於富津市金谷側登山路線，並非單一管理設施。登山道、遺構及封閉區域可能由不同單位管理，參觀應依富津市觀光資訊及鋸山登山路線最新公告安排。', architecture: '鋸山自江戶時代至昭和後期曾開採房州石。直立的切削面、舊運石路石板及車輪轍痕，保留石材生產與運送的歷史。', visit: '可考慮從車力道上山，經採石場岩舞台與「天空之城之壁」周邊的路線。登山岔路多，建議事先保存官方步道圖並預留下山時間。', transport: '可由 JR 濱金谷站方向前往登山入口。採石遺構分布範圍較大，地圖按鈕搜尋代表性的岩舞台周邊，不代表唯一入口。', hours: '戶外登山路線；日落前下山，並確認封閉公告', fee: '步道各區段規則不同；如進入日本寺境內則須另外購票', stay: '參觀採石遺跡本身就需要登山時間；若加上日本寺，應優先考慮體力與閉門時間。', caution: '不要靠近懸崖邊緣或封閉區域，雨後石階和陡坡尤其濕滑。' },
   },
 };
+
+export function getNearbyDetails(slug: NearbySlug, locale: Locale) {
+  if (slug in originalNearbyDetails) return originalNearbyDetails[slug as OriginalNearbySlug][locale];
+  const guide = bosoGuides.find((entry) => entry.slug === slug);
+  if (!guide) throw new Error(`Unknown nearby attraction: ${slug}`);
+  return getBosoDetails(guide, locale);
+}
