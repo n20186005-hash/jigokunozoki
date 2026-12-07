@@ -3,12 +3,15 @@ import type { Locale } from '../i18n';
 import { pagePath } from '../i18n';
 import { nearbyPlaces, getNearbyDetails, type NearbyPlace } from '../content/nearby';
 import { coastalRouteCopy, coastalRoutePath, coastalCoreStops } from '../content/coastal-route';
+import { coastalPhotos, coastalPlaces } from '../content/coastal-places';
 import { regionNames } from '../content/boso-details';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 
 const { locale, place } = Astro.props as { locale: Locale; place: NearbyPlace };
 const c = place.copy[locale];
+const editorial = coastalPlaces[place.slug]?.[locale];
+const extraPhoto = coastalPhotos[place.slug];
 const detail = getNearbyDetails(place.slug, locale);
 const related = nearbyPlaces.filter((item) => item.slug !== place.slug && item.region === place.region).slice(0, 6);
 const region = place.region ? regionNames[place.region][locale] : undefined;
@@ -30,7 +33,7 @@ const word = {
         <h1 class="display-title text-4xl md:text-6xl">{c.name}</h1>
         <p class="mt-4 font-serif text-xl text-ink/75">{c.tagline}</p>
         <dl class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs leading-6 text-ink/65"><div><dt class="inline font-semibold">{word.hours}: </dt><dd class="inline">{detail.hours}</dd></div><div><dt class="inline font-semibold">{word.location}: </dt><dd class="inline">{place.location}</dd></div></dl>
-        <p class="mt-7 text-sm leading-8 text-ink/65 md:text-base">{place.region ? detail.transport : c.intro}</p>
+        <p class="mt-7 text-sm leading-8 text-ink/65 md:text-base">{place.region && !editorial ? detail.transport : c.intro}</p>
         <a href={place.map} target="_blank" rel="noreferrer" class="mt-7 inline-flex rounded-full bg-vermilion px-6 py-3 text-sm font-semibold text-white">{word.map} ↗</a>
       </div>
       <figure>
@@ -55,17 +58,21 @@ const word = {
       </div>
       <aside class="bg-[#e8e0d2] p-7">
         <h2 class="font-serif text-2xl">{word.info}</h2>
-        <dl class="mt-5 space-y-5 text-sm leading-7"><div><dt class="text-ink/45">{word.location}</dt><dd>{place.location}</dd></div>{(place.operator || detail.management) && <div><dt class="text-ink/45">{word.operator}</dt><dd>{place.operator || detail.management}</dd></div>}<div><dt class="text-ink/45">{word.hours}</dt><dd>{detail.hours}</dd></div><div><dt class="text-ink/45">{word.fee}</dt><dd>{detail.fee}</dd></div></dl>
+        <dl class="mt-5 space-y-5 text-sm leading-7"><div><dt class="text-ink/45">{word.location}</dt><dd>{place.location}</dd></div>{(place.operator || detail.management) && <div><dt class="text-ink/45">{word.operator}</dt><dd>{editorial?.operator || place.operator || detail.management}</dd></div>}<div><dt class="text-ink/45">{word.hours}</dt><dd>{detail.hours}</dd></div><div><dt class="text-ink/45">{word.fee}</dt><dd>{detail.fee}</dd></div></dl>
       </aside>
     </div>
     <section class="mt-14 grid gap-8 md:grid-cols-2">
-      <div><h2 class="font-serif text-2xl">{word.tips}</h2><p class="mt-4 text-sm leading-8 text-ink/65">{detail.visit}</p></div>
+      <div><h2 class="font-serif text-2xl">{word.tips}</h2><p class="mt-4 text-sm leading-8 text-ink/65">{editorial?.tips ?? detail.visit}</p></div>
       <div><h2 class="font-serif text-2xl">{word.transport}</h2><p class="mt-4 text-sm leading-8 text-ink/65">{detail.transport}</p></div>
     </section>
     <section class="mt-16"><h2 class="display-title text-3xl">{word.visit}</h2><ol class="mt-7 space-y-5">{c.route.map((step, i) => <li class="flex gap-5 border-b border-ink/10 pb-5"><span class="font-serif text-2xl text-vermilion">{String(i+1).padStart(2,'0')}</span><p class="text-sm leading-7 text-ink/70">{step}</p></li>)}</ol></section>
     <section class="mt-12"><h2 class="font-serif text-2xl">{word.stay}</h2><p class="mt-4 text-sm leading-8 text-ink/65">{detail.stay}</p></section>
     <section class="mt-12 border-y border-ink/10 py-9"><h2 class="font-serif text-2xl">{word.reviews}</h2><p class="mt-3 text-sm leading-8 text-ink/65">{locale === 'ja' ? '各地点を訪れた人の感想や写真は、Google マップのスポット情報からご覧いただけます。' : locale === 'en' ? 'See travellers’ impressions and photos on the individual Google Maps place listing.' : '可透過各景點的 Google 地圖地點資訊查看旅客心得與照片。'}</p><a href={place.map} target="_blank" rel="noreferrer" class="mt-3 inline-block text-sm font-semibold text-vermilion underline underline-offset-4">Google Maps ↗</a></section>
     <section class="mt-14 border-l-2 border-vermilion bg-white/55 p-6"><h2 class="font-serif text-2xl">{word.photo}</h2><p class="mt-3 text-sm leading-7 text-ink/65">{c.photo}</p></section>
+    {extraPhoto && <figure class="mt-8 max-w-xl">
+      <img src={extraPhoto.image} alt={extraPhoto.caption[locale]} loading="lazy" class="h-auto max-h-[480px] w-auto max-w-full" />
+      <figcaption class="mt-2 text-xs text-ink/60">{extraPhoto.caption[locale]} · <a class="underline" href={extraPhoto.source}>{credits}</a></figcaption>
+    </figure>}
     {detail.caution && <p class="mt-6 text-sm leading-7 text-ink/60">{detail.caution}</p>}
     <section class="mt-16"><h2 class="display-title text-3xl">{word.faq}</h2><div class="mt-6 space-y-5">{c.faq.map(item => <div class="border-b border-ink/10 pb-5"><h3 class="font-serif text-xl">{item.q}</h3><p class="mt-2 text-sm leading-7 text-ink/65">{item.a}</p></div>)}</div></section>
     <section class="mt-14 bg-[#e8e0d2] p-7"><h2 class="font-serif text-2xl">{word.source}</h2><p class="mt-3 text-xs leading-6 text-ink/60">{word.caution}</p><div class="mt-5 flex flex-wrap gap-4 text-sm"><a class="underline underline-offset-4" href={place.official} target="_blank" rel="noreferrer">{word.official} ↗</a><a class="underline underline-offset-4" href={place.map} target="_blank" rel="noreferrer">Google Maps ↗</a></div></section>

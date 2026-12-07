@@ -50,3 +50,7 @@ All photographs were downloaded from Wikimedia Commons and optimized for web del
 - `/images/nearby/taibusa-misaki.webp` — [Taibusa Cape Nature Park](https://taibusa-misaki.jp/mod/top/photo1.jpg)
 - `/images/nearby/nagoji-temple.webp` — [Nago-ji Temple](https://www.nagoji.com/assets/accsses-article-Dgg6bh1w.jpg)
 - `/images/nearby/sunosaki-shrine.webp` — [Chiba official tourism portal](https://maruchiba.jp/spot/detail_12056.html)
+
+- `/images/nearby/taibusa-misaki-view.webp` — [Chiba Prefecture, observation tower](https://www.pref.chiba.lg.jp/shizen/kouen/shizenkouen/kouenshisetsu-annai/taibusamisaki-shizenkouen.html)
+- `/images/nearby/nagoji-temple-pagoda.webp` — [Chiba Prefecture, pagoda](https://www.pref.chiba.lg.jp/kyouiku/bunkazai/bunkazai/p111-006.html)
+- `/images/nearby/sunosaki-shrine-approach.webp` — [Chiba official tourism portal, worship hall](https://maruchiba.jp/spot/detail_12056.html)

@@ -1,3 +1,4 @@
+import { coastalPlaces } from './coastal-places';
 import type { Locale } from '../i18n';
 import type { bosoGuides } from './boso-guides';
 
@@ -85,6 +86,12 @@ const practical = {
 export function getBosoCopy(guide: Guide, locale: Locale) {
   const [name, tagline, background, transport, visit, photo] = guide.copy[locale];
   const words = practical[locale];
+  const editorial = coastalPlaces[guide.slug]?.[locale];
+  if (editorial) return {
+    name, tagline, intro: background, history: editorial.history,
+    highlights: [editorial.architecture, visit], route: editorial.route, photo: editorial.photo,
+    faq: editorial.faq.map(([q, a]) => ({ q, a })),
+  };
   return {
     name, tagline, intro: background, history: '',
     highlights: [visit, photo],
@@ -104,10 +111,11 @@ export function getBosoDetails(guide: Guide, locale: Locale) {
   const [, , , transport, visit] = guide.copy[locale];
   const words = practical[locale];
   const visitor = visitorDetails[guide.slug];
+  const editorial = coastalPlaces[guide.slug]?.[locale];
   return {
-    management: operators[guide.slug]?.[locale] ?? '',
-    architecture: '',
-    visit,
+    management: editorial?.management ?? operators[guide.slug]?.[locale] ?? '',
+    architecture: editorial?.architecture ?? '',
+    visit: editorial?.visit ?? visit,
     transport,
     hours: visitor?.hours[locale] ?? words.info,
     fee: visitor?.fee?.[locale] ?? words.fee,

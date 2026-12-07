@@ -344,7 +344,7 @@ export const bosoGuides = [
   {
     slug: "taibusa-misaki",
     region: "minamiboso",
-    address: "富浦町多田良、南房総市",
+    address: "南房総市富浦町多田良1212-29",
     official: "https://taibusa-misaki.jp/access/",
     photoSource: "https://taibusa-misaki.jp/",
     copy: {
@@ -356,7 +356,7 @@ export const bosoGuides = [
   {
     slug: "nagoji-temple",
     region: "tateyama",
-    address: "那古1125、館山市",
+    address: "館山市那古1125",
     official: "https://www.nagoji.com/access.html",
     photoSource: "https://www.nagoji.com/",
     copy: {
@@ -368,7 +368,7 @@ export const bosoGuides = [
   {
     slug: "sunosaki-shrine",
     region: "tateyama",
-    address: "洲崎1344、館山市",
+    address: "館山市洲崎1344",
     official: "https://maruchiba.jp/spot/detail_12056.html",
     photoSource: "https://maruchiba.jp/spot/detail_12056.html",
     copy: {

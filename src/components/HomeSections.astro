@@ -8,6 +8,7 @@ import CostCalculator from './CostCalculator.astro';
 import FAQ from './FAQ.astro';
 import InfoCard from './InfoCard.astro';
 import { nearbyPlaces } from '../content/nearby';
+import { coastalPlaces } from '../content/coastal-places';
 import { coastalRouteCopy, coastalRoutePath } from '../content/coastal-route';
 import { regionNames } from '../content/boso-details';
 
@@ -298,7 +299,17 @@ const guideHref = pagePath(locale, 'guide');
         ))}
       </div>
     </div>
-      <div class="container-shell mt-8"><a class="inline-block text-sm font-semibold text-vermilion underline underline-offset-4" href={pagePath(locale, coastalRoutePath)}>{coastalRouteCopy[locale].title} ↗</a></div>
+    <div class="container-shell mt-8">
+      <section class="border border-ink/10 bg-washi px-5 py-5">
+        <h3 class="font-serif text-xl">{{ ja: '富浦湾・館山湾の周辺散策', en: 'Places to visit around Tomiura and Tateyama bays', zh: '富浦灣與館山灣周邊遊覽' }[locale]}</h3>
+        <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+          {nearbyPlaces.filter(place => coastalPlaces[place.slug]).map(place => (
+            <li><a class="underline underline-offset-4 hover:text-vermilion" href={pagePath(locale, `nearby/${place.slug}`)}>{place.copy[locale].name}</a></li>
+          ))}
+          <li><a class="font-semibold text-vermilion underline underline-offset-4" href={pagePath(locale, coastalRoutePath)}>{coastalRouteCopy[locale].title} ↗</a></li>
+        </ul>
+      </section>
+    </div>
       <div class="container-shell mt-8 grid gap-4 sm:grid-cols-2">
         {Object.entries(regionNames).map(([region, labels]) => (
           <details class="border border-ink/10 bg-washi px-5 py-4">
