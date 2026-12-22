@@ -13,7 +13,7 @@
 
 ## ローカル起動
 
-Node.js 22.12.0 以上を使用してください。
+Node.js 22.23.4 以上を使用してください。
 
 ```bash
 corepack enable
