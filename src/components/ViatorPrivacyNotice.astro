@@ -1,0 +1,38 @@
+---
+import type { Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = {
+  ja: {
+    heading: 'Viatorの広告リンク',
+    cookies: '広告リンクからViatorへ移動すると、Viatorが紹介元と予約を結び付けるためにCookieを使用する場合があります。リンク経由の予約により、当サイトが紹介料を受け取る場合があります。',
+    booking: '予約・決済はViatorのサイトで行われます。当サイトで予約情報や支払い情報を入力することはありません。',
+    policy: 'Viatorのプライバシー・Cookieポリシー',
+  },
+  en: {
+    heading: 'Viator affiliate links',
+    cookies: 'When you follow an affiliate link, Viator may use cookies on its site to attribute a booking to this guide. We may earn a commission on bookings made through the link.',
+    booking: 'You enter your booking and payment details directly on Viator’s site.',
+    policy: 'Viator’s privacy and cookie policy',
+  },
+  zh: {
+    heading: 'Viator 聯盟連結',
+    cookies: '您透過聯盟連結前往 Viator 後，Viator 可能會在其網站使用 Cookie，記錄預訂由本站推薦。若您透過該連結預訂，本站可能獲得佣金。',
+    booking: '預訂及付款資料直接填寫在 Viator 網站。',
+    policy: 'Viator 的隱私與 Cookie 政策',
+  },
+}[locale];
+---
+
+<section>
+  <h2 class="font-serif text-2xl text-ink">{copy.heading}</h2>
+  <p class="mt-3">{copy.cookies}</p>
+  <p class="mt-3">{copy.booking}</p>
+  <p class="mt-3">
+    <a class="underline underline-offset-4 hover:text-ink" href="https://www.viator.com/support/privacyPolicy">{copy.policy}</a>
+  </p>
+</section>

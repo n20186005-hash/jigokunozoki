@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ViatorPrivacyNotice from '../components/ViatorPrivacyNotice.astro';
 import { withSiteName } from '../data/site';
 import type { Locale } from '../i18n';
 
@@ -43,6 +44,7 @@ const locale: Locale = 'ja';
             を利用できます。
           </p>
         </section>
+        <ViatorPrivacyNotice locale={locale} />
         <section>
           <h2 class="font-serif text-2xl font-medium text-ink">改定</h2>
           <p class="mt-3">法令、サービス内容、利用する外部サービスの変更に応じて、本ポリシーを見直し、必要な変更を本ページでお知らせします。</p>

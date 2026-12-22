@@ -22,6 +22,7 @@ const t = ui[locale];
 const ratingText = `${ratingSnapshot.value} / ${ratingSnapshot.count}${t.ratingCountUnit}`;
 const accessHref = pagePath(locale, 'access');
 const guideHref = pagePath(locale, 'guide');
+const privateTourHref = 'https://www.viator.com/en-CA/tours/Tokyo/Mt-Nokogiri-and-Fish-cuisine/d334-230272P5?pid=P00339361&mcid=42383&medium=link&campaign=jigokunozoki-nokogiri-day-tour';
 ---
 
 <main id="main">
@@ -108,6 +109,24 @@ const guideHref = pagePath(locale, 'guide');
 
   <VisitPlanner plan={content.plan} />
   <CostCalculator cost={content.cost} locale={locale} />
+
+  <section class="container-shell pt-10" aria-labelledby="private-tour-title">
+    <div class="border border-ink/15 bg-white/60 p-5 sm:p-8">
+      <h2 id="private-tour-title" class="display-title text-2xl sm:text-3xl">{content.privateTour.title}</h2>
+      <div class="mt-4 max-w-3xl space-y-3 text-sm leading-7 text-ink/75 md:text-base">
+        <p>{content.privateTour.overview}</p>
+        <p>{content.privateTour.exclusions}</p>
+        <p>{content.privateTour.accessNote}</p>
+      </div>
+      <p id="private-tour-disclosure" class="mt-5 text-sm leading-6 text-ink/75">{content.privateTour.disclosure}</p>
+      <a
+        href={privateTourHref}
+        rel="sponsored"
+        aria-describedby="private-tour-disclosure"
+        class="mt-2 inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-forest px-5 py-3 text-center text-sm font-medium text-white transition hover:bg-ink sm:w-auto"
+      >{content.privateTour.cta}</a>
+    </div>
+  </section>
 
   <section id="course" class="section-space overflow-hidden">
     <div class="container-shell">

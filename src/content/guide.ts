@@ -86,6 +86,14 @@ export interface GuideContent {
     note: string;
     suffix: string;
   };
+  privateTour: {
+    title: string;
+    overview: string;
+    exclusions: string;
+    accessNote: string;
+    disclosure: string;
+    cta: string;
+  };
   course: {
     eyebrow: string;
     title: string;
@@ -280,6 +288,14 @@ const ja: GuideContent = {
     ropewayTerm: 'ロープウェー',
     note: '小人は日本寺4歳以上中学生未満、小児運賃は小学生が対象です。',
     suffix: '円',
+  },
+  privateTour: {
+    title: 'ガイドと歩く鋸山・日本寺大仏の日帰り貸切ツアー',
+    overview: '個人で計画するほかに、同行者だけで参加できる民間のガイドツアーもあります。集合は千葉県のJR浜金谷駅。行程では地獄のぞきに約1時間を予定し、日本寺の大仏も訪れます。',
+    exclusions: '予約の対象はガイドツアーです。日本寺の拝観料、ロープウェー運賃、行程中のタクシー代は別途お支払いください。',
+    accessNote: '地獄のぞきの公開状況とロープウェーの運行は、訪問前にそれぞれの公式案内をご確認ください。',
+    disclosure: '広告リンクです。このリンク経由で予約すると、当サイトが紹介料を受け取る場合があります。',
+    cta: 'Viatorでツアー詳細と空き状況を見る',
   },
   course: {
     eyebrow: 'おすすめコース',
@@ -563,6 +579,14 @@ const en: GuideContent = {
     ropewayTerm: 'Ropeway',
     note: 'Child admission applies from age 4 up to junior high; the child fare on the ropeway applies to elementary school pupils.',
     suffix: ' yen',
+  },
+  privateTour: {
+    title: 'Mount Nokogiri & Great Buddha private day tour',
+    overview: 'If you’d prefer to visit with a guide, this tour is reserved for your group. It meets at JR Hamakanaya Station in Chiba. The itinerary allows about an hour for Jigoku Nozoki and also visits the Great Buddha at Nihon-ji.',
+    exclusions: 'Pay separately for Nihon-ji admission, ropeway tickets and any taxi fares on the itinerary. The booking covers the guided tour only.',
+    accessNote: 'Before you go, check Nihon-ji’s notices for lookout access and check with the ropeway operator for service updates.',
+    disclosure: 'Affiliate link. If you book through this link, this site may earn a commission.',
+    cta: 'See tour details and availability on Viator',
   },
   course: {
     eyebrow: 'Suggested course',
@@ -857,6 +881,14 @@ const zh: GuideContent = {
     ropewayTerm: '纜車',
     note: '小人為日本寺4歲以上未滿中學生，兒童票價適用於小學生。',
     suffix: ' 日圓',
+  },
+  privateTour: {
+    title: '鋸山與日本寺大佛私人一日遊',
+    overview: '除了自行前往，也可選擇由導遊帶領、只接待您同行旅伴的私人團。行程在千葉縣 JR 濱金谷站集合，預計在地獄窺視停留約一小時，並走訪日本寺大佛。',
+    exclusions: '日本寺參拜費、纜車票及行程中的計程車費須另付。此預訂僅涵蓋導覽行程。',
+    accessNote: '出發前，請分別查閱日本寺的展望台開放公告與鋸山纜車的營運公告。',
+    disclosure: '此為聯盟連結。若透過此連結預訂，本站可能獲得佣金。',
+    cta: '到 Viator 查看行程詳情與可預訂日期',
   },
   course: {
     eyebrow: '建議遊覽路線',
