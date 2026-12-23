@@ -295,7 +295,7 @@ const ja: GuideContent = {
     exclusions: '予約の対象はガイドツアーです。日本寺の拝観料、ロープウェー運賃、行程中のタクシー代は別途お支払いください。',
     accessNote: '地獄のぞきの公開状況とロープウェーの運行は、訪問前にそれぞれの公式案内をご確認ください。',
     disclosure: '広告リンクです。このリンク経由で予約すると、当サイトが紹介料を受け取る場合があります。',
-    cta: 'Viatorでツアー詳細と空き状況を見る',
+    cta: 'Viatorで鋸山の貸切ツアーを予約',
   },
   course: {
     eyebrow: 'おすすめコース',
@@ -586,7 +586,7 @@ const en: GuideContent = {
     exclusions: 'Pay separately for Nihon-ji admission, ropeway tickets and any taxi fares on the itinerary. The booking covers the guided tour only.',
     accessNote: 'Before you go, check Nihon-ji’s notices for lookout access and check with the ropeway operator for service updates.',
     disclosure: 'Affiliate link. If you book through this link, this site may earn a commission.',
-    cta: 'See tour details and availability on Viator',
+    cta: 'Book the private tour on Viator',
   },
   course: {
     eyebrow: 'Suggested course',
@@ -888,7 +888,7 @@ const zh: GuideContent = {
     exclusions: '日本寺參拜費、纜車票及行程中的計程車費須另付。此預訂僅涵蓋導覽行程。',
     accessNote: '出發前，請分別查閱日本寺的展望台開放公告與鋸山纜車的營運公告。',
     disclosure: '此為聯盟連結。若透過此連結預訂，本站可能獲得佣金。',
-    cta: '到 Viator 查看行程詳情與可預訂日期',
+    cta: '到 Viator 預訂鋸山私人行程',
   },
   course: {
     eyebrow: '建議遊覽路線',
